@@ -468,6 +468,11 @@ function parseZona(z){ // "23s" → {zone:23, south:true}. 's' = Sul, 'n' = Nort
    DATA_VERSION muda só se o formato dos dados salvos mudar (para importar backups antigos). */
 // Notas de atualização: a mais nova primeiro. Para lançar uma versão, acrescente um item no topo.
 const APP_NOTES=[
+ {v:'1.8.5', d:'2026-12-22', t:'Avisos claros na trilha GPS', itens:[
+  '🛰 Trilha GPS: aviso fixo enquanto grava. A trilha só grava com o app aberto e a tela ligada; com a tela apagada, outro app na frente ou o celular bloqueado, ela para.',
+  '⚠ Ao voltar para o app depois de um tempo com a tela apagada, ele avisa quantos minutos a trilha ficou sem gravar (o trecho pode aparecer como linha reta no mapa).',
+  'Na primeira trilha, o app explica isso antes de começar a gravar.',
+ ]},
  {v:'1.8.4', d:'2026-12-22', t:'Relatar problema, QR code e aviso de versão nova', itens:[
   '💬 Relatar problema ou sugestão (⚙ Configurações): abre o GitHub ou o WhatsApp com a versão do app e o tipo de aparelho já preenchidos.',
   '📲 Compartilhar o app (⚙ Configurações): QR code do endereço para o colega apontar a câmera, funciona mesmo sem internet.',
@@ -1190,7 +1195,8 @@ function renderHome(){
   <div class="row"><button class="btn" data-act="newpt">＋ Novo ponto</button>
   ${(()=>{ const s=lastPoint(); if(!s) return ''; const L=[...s.layers].sort((a,b)=>num(a.ini)-num(b.ini)).pop(), u=L?(['h_fm','h_mb','h_cm','h_gp','h_sg'].map(k=>(L.t[k]||'').trim()).find(Boolean)||layerNames(L).join('/')):tipoLab(s);
     return `<button class="btn sec" data-act="reppt" title="Cria o próximo ponto com o tipo de ponto, o tipo de rocha e a unidade de ${esc(s.info.np||'')}">⟳ Repetir último ponto${u?` <span class="mut" style="font-weight:400">(${esc(String(u).slice(0,28))})</span>`:''}</button>`; })()}</div>
-  <div class="row" style="margin-top:8px"><button class="btn ${TRK.on?'del':'sec'}" data-act="trk">${TRK.on?'⏹ Parar trilha':'🛰 Gravar trilha GPS'}</button><span class="mut" id="trkMsg">${TRK.on?'':'Grava o caminhamento do dia para o mapa e o SIG.'}</span></div>
+  <div class="row" style="margin-top:8px"><button class="btn ${TRK.on?'del':'sec'}" data-act="trk">${TRK.on?'⏹ Parar trilha':'🛰 Gravar trilha GPS'}</button><span class="mut" id="trkMsg">${TRK.on?'':'Grava o caminhamento do dia para o mapa e o SIG. Só grava com o app aberto e a tela ligada.'}</span></div>
+  ${TRK.on?`<div role="alert" style="margin-top:8px;padding:8px 10px;border-radius:10px;border:2px solid #c98a00;background:rgba(240,180,0,.16);font-size:14px">⚠ <b>Deixe o app aberto e a tela ligada.</b> Com a tela apagada, outro app na frente ou o celular bloqueado, <b>a trilha para de gravar</b>. Leve um carregador portátil: a tela ligada gasta mais bateria.</div>`:''}
   ${backupWarnHTML()}
   ${storageWarn()?`<div class="warnbox" style="margin-top:10px">⚠ <b>Espaço:</b> ${esc(storageWarn())}.<div class="row" style="margin-top:8px"><button class="btn sec sm" data-act="cfgsto">⚙ Ver o espaço</button></div></div>`:''}
   ${!projOk?`<div class="mut" style="margin-top:10px">📁 Preencha o <b>Projeto</b> uma vez para os pontos novos já saírem com projeto, bacia e equipe.<div style="margin-top:6px"><button class="btn sec sm" data-act="config">⚙ Abrir Configurações</button></div></div>`:''}
@@ -3629,9 +3635,19 @@ function distLL(a,b){ const r=Math.PI/180, dla=(b[0]-a[0])*r, dlo=(b[1]-a[1])*r,
   return c*(L ? L/(ny*ny/M+ex*ex/N) : N); }
 const trackLen = T => T.pts.reduce((s,p,i)=>i?s+distLL(T.pts[i-1],p):0,0);
 async function keepAwake(){ try{ if(TRK.on && navigator.wakeLock && document.visibilityState==='visible') TRK.wake=await navigator.wakeLock.request('screen'); }catch(e){} }
-document.addEventListener('visibilitychange',()=>{ if(TRK.on) keepAwake(); });
+// trilha ligada e a tela apagou / outro app foi para a frente: o navegador para o GPS. Ao voltar, avisa quanto tempo ficou sem gravar.
+document.addEventListener('visibilitychange',()=>{ if(!TRK.on) return;
+  if(document.hidden){ TRK.hiddenAt=Date.now(); return; }
+  keepAwake();
+  const min=TRK.hiddenAt ? (Date.now()-TRK.hiddenAt)/60000 : 0; TRK.hiddenAt=0;
+  if(min>=0.5){ TRK.gaps=(TRK.gaps||0)+1;
+    toast(`⚠ A trilha ficou ${min<1.5?'cerca de 1 minuto':Math.round(min)+' minutos'} sem gravar (tela apagada ou outro app aberto). Esse trecho pode aparecer como uma linha reta no mapa. Deixe a tela ligada.`); } });
 function trackStart(){
   if(!navigator.geolocation){ alert('GPS não disponível neste navegador.'); return; }
+  if(!DB.trkTipOk){ // explica uma vez antes da primeira trilha
+    if(!confirm('🛰 Gravar trilha GPS\n\nA trilha só grava com o app ABERTO e a TELA LIGADA.\nCom a tela apagada, outro app na frente ou o celular bloqueado, o celular para o GPS do app e a trilha fica com buracos.\n\nO app tenta manter a tela acesa sozinho. Leve um carregador portátil.\n\nComeçar a gravar?')) return;
+    DB.trkTipOk=true; }
+  TRK.hiddenAt=0; TRK.gaps=0;
   DB.tracks=DB.tracks||[];
   const T={id:uid(), data:today(), ini:nowHM(), fim:'', pts:[]}; DB.tracks.push(T);
   Object.assign(TRK,{on:true, T, err:''});
@@ -3652,7 +3668,7 @@ function trackStop(){
 function trkUI(){
   const T=TRK.T, s = TRK.on&&T ? `● trilha ${T.pts.length} pts · ${(trackLen(T)/1000).toFixed(2)} km` : '';
   const h=$('#trk'); if(h) h.textContent=s;
-  const m=$('#trkMsg'); if(m && TRK.on) m.textContent = s+(TRK.err?' · '+TRK.err:'')+' · deixe a tela ligada (com a tela apagada o navegador pode parar de gravar).';
+  const m=$('#trkMsg'); if(m && TRK.on) m.textContent = s+(TRK.err?' · '+TRK.err:'')+(TRK.gaps?` · ${TRK.gaps} interrupção(ões)`:'');
 }
 const dayTracks = d => (DB.tracks||[]).filter(T=>T.data===d && T.pts.length>1);
 function trackGPX(tracks){

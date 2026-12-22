@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.4-1f3a2e">
+  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.5-1f3a2e">
   <img alt="offline" src="https://img.shields.io/badge/funciona-100%25_offline-e9c46a">
   <img alt="PWA" src="https://img.shields.io/badge/PWA-instalável-5a0fc8">
   <img alt="plataformas" src="https://img.shields.io/badge/Android_·_iPhone_·_PC-navegador-7fb3d5">
@@ -72,7 +72,7 @@ e no fim do dia tudo vira tabela para o ArcGIS/QGIS, relatório em PDF e pacote 
 - **GPS** do celular preenche X, Y, zona, datum e altitude, com **média de várias leituras**.
 - **🧭 Bússola** para medir planos e linhas, com correção da **declinação magnética** e **modo rápido** (20–30 medidas seguidas).
 - **📷 Fotos** por ponto e por camada, com ponto, data, coordenadas e direção da câmera gravados na imagem.
-- **🛰 Trilha GPS** do caminhamento do dia.
+- **🛰 Trilha GPS** do caminhamento do dia (grava com o app aberto e a tela ligada; com a tela apagada ela para, e o app avisa).
 
 ### 🗺 Mapas offline
 - Coloque a **carta topográfica** ou o **mapa geológico** e veja onde você está, **sem internet**.
@@ -128,7 +128,7 @@ A internet só é usada para abrir o app pela primeira vez e para receber atuali
 ## 📋 Notas de versão
 
 As novidades de cada versão aparecem dentro do app, em **⚙ Configurações → Sobre** (e num aviso na tela inicial logo depois de cada atualização).
-Versão atual: **1.8.4**.
+Versão atual: **1.8.5**.
 
 ---
 
