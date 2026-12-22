@@ -130,7 +130,7 @@ Desenvolvido por **Micael Lima** como projeto de **Iniciação Científica** em 
 
 - 🎓 **Curso:** Geologia
 - 🏛 **Instituição:** Universidade Federal do Oeste da Bahia (**UFOB**)
-- 🧑‍🏫 **Orientação:** Marcelo Lima Pinto
+- 📚 **Orientação:** Marcelo Lima Pinto
 - 🤝 **Coorientação:** Elainy do Socorro Farias Martins
 - 🔬 **Grupo de pesquisa:** São Francisco
 
