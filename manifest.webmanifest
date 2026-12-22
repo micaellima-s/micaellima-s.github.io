@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Caderneta de Campo",
+  "short_name": "Caderneta",
+  "description": "Caderneta de campo offline para geologia sedimentar: pontos, camadas, medidas, fotos, perfis, mapas e GPS.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f3a2e",
+  "theme_color": "#1f3a2e",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
