@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.limamicael.caderneta",
+        "sha256_cert_fingerprints": ["A6:A3:EE:B2:41:CF:88:18:22:88:65:51:BB:56:67:E4:7C:BB:3B:F2:07:68:89:CC:BE:64:A0:9D:62:DF:3D:8F"]
+      }
+    }]
