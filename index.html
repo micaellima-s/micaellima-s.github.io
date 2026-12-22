@@ -468,6 +468,11 @@ function parseZona(z){ // "23s" → {zone:23, south:true}. 's' = Sul, 'n' = Nort
    DATA_VERSION muda só se o formato dos dados salvos mudar (para importar backups antigos). */
 // Notas de atualização: a mais nova primeiro. Para lançar uma versão, acrescente um item no topo.
 const APP_NOTES=[
+ {v:'1.8.4', d:'2026-12-22', t:'Relatar problema, QR code e aviso de versão nova', itens:[
+  '💬 Relatar problema ou sugestão (⚙ Configurações): abre o GitHub ou o WhatsApp com a versão do app e o tipo de aparelho já preenchidos.',
+  '📲 Compartilhar o app (⚙ Configurações): QR code do endereço para o colega apontar a câmera, funciona mesmo sem internet.',
+  '🔄 Aviso “Nova versão disponível”: com sinal fraco o app abre pela cópia guardada; quando a versão nova termina de baixar aparece o botão “Atualizar agora”.',
+ ]},
  {v:'1.8.3', d:'2026-12-22', t:'App instalável, APK Android e uso offline', itens:[
   '📲 Instale como app: no Android pelo APK ou pelo Chrome (menu ⋮ → Instalar app), no iPhone pelo Safari (Compartilhar → Adicionar à Tela de Início) e no PC pelo Chrome ou Edge.',
   '🤖 APK Android para baixar no GitHub (Releases): abre em tela cheia, sem a barra de endereço, com permissão de localização para o GPS.',
@@ -573,6 +578,8 @@ const APP_NOTES=[
   'Modo claro e escuro.']}
 ];
 const APP_VERSION=APP_NOTES[0].v, APP_DATA=APP_NOTES[0].d, DATA_VERSION=1;
+// QR code do endereço do app (embutido: funciona sem internet, para mostrar a um colega no campo)
+const APP_URL='https://micaellima-s.github.io', APP_QR='<svg role="img" aria-label="QR code do app" style="width:200px;height:200px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#1f3a2e" d="M2 2.5h7m2 0h2m2 0h3m1 0h4m1 0h7M2 3.5h1m5 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h6m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m4 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h2m1 0h1m10 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m5 0h1m1 0h1m1 0h3M2 10.5h1m1 0h5m2 0h3m4 0h2m1 0h1m2 0h5M3 11.5h1m1 0h2m2 0h1m1 0h1m3 0h3m1 0h3m1 0h4m3 0h1M4 12.5h2m2 0h1m1 0h1m4 0h4m1 0h1m1 0h1m2 0h2M2 13.5h3m1 0h1m2 0h1m3 0h3m1 0h1m2 0h2m4 0h2m1 0h1M4 14.5h6m1 0h4m1 0h2m1 0h1m2 0h1m4 0h2M5 15.5h3m5 0h2m2 0h2m2 0h6m3 0h1M3 16.5h6m1 0h1m1 0h3m7 0h1m1 0h2m1 0h2M2 17.5h1m1 0h2m5 0h1m4 0h1m1 0h1m3 0h2m2 0h1m2 0h1M3 18.5h1m1 0h1m2 0h2m2 0h2m4 0h2m1 0h1m5 0h2M2 19.5h1m1 0h2m4 0h1m2 0h1m1 0h3m2 0h2m1 0h4m1 0h1m1 0h1M2 20.5h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h6m1 0h1m1 0h3m1 0h1M2 21.5h1m1 0h1m6 0h2m1 0h2m1 0h1m2 0h1m2 0h1m5 0h1M2 22.5h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h5m1 0h3M10 23.5h3m1 0h1m2 0h4m1 0h1m3 0h5M2 24.5h7m3 0h2m5 0h1m1 0h2m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h1m2 0h2M2 26.5h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h1m2 0h5m1 0h1m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h3m5 0h2M2 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h10M2 29.5h1m5 0h1m2 0h5m2 0h1m3 0h6m1 0h1M2 30.5h7m1 0h1m1 0h5m2 0h1m1 0h1m3 0h1m2 0h1"/></svg>';
 function notesHTML(from){ // from: mostra só as versões mais novas que esta
   const vn=s=>{ const p=String(s||'0').split('.').map(Number); while(p.length<3) p.push(0); return p.slice(0,3).reduce((a,x)=>a*1000+(x||0),0); }; // 1.8 < 1.8.1 < 1.9
   return APP_NOTES.filter(n=>!from || vn(n.v)>vn(from)).map((n,i)=>`<div style="margin:${i?'12px':'4px'} 0 0"><b>Versão ${n.v}</b>${n.d?` <span class="mut">· ${n.d.split('-').reverse().join('/')}</span>`:''} <span class="mut">· ${n.t}</span>
@@ -610,7 +617,30 @@ function saveNow(){ clearTimeout(saveT); saveT=null;
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && saveT) saveNow(); });
 window.addEventListener('pagehide',()=>{ if(saveT) saveNow(); });
 // App instalável (PWA/APK): guarda o app no aparelho para abrir sem internet. Só funciona em http(s), não em arquivo aberto direto.
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW:',e)); });
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW:',e)); });
+  // sinal fraco: o app abriu pela cópia guardada e a versão nova chegou depois → oferece atualizar na hora
+  navigator.serviceWorker.addEventListener('message',e=>{ if(e.data && e.data.type==='nova-versao') showUpdateBar(); });
+}
+function showUpdateBar(){
+  if(document.getElementById('updBar')) return;
+  const b=document.createElement('div'); b.id='updBar'; b.setAttribute('role','status');
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:#1f3a2e;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100% - 24px);font-size:15px';
+  b.innerHTML='<span>🔄 Nova versão do app disponível</span><button type="button" id="updNow" style="background:#fff;color:#1f3a2e;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px">Atualizar agora</button><button type="button" id="updLater" aria-label="Depois" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 10px;font-size:14px">Depois</button>';
+  document.body.appendChild(b);
+  b.querySelector('#updNow').onclick=()=>{ if(saveT) saveNow(); location.reload(); }; // grava o que estiver pendente antes de recarregar
+  b.querySelector('#updLater').onclick=()=>b.remove();
+}
+// Relatar problema / sugestão: abre o GitHub (issues) ou o WhatsApp já com a versão e o aparelho preenchidos
+function appInfo(){
+  const inst = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || /^android-app:/.test(document.referrer) || navigator.standalone;
+  return 'Versão do app: '+APP_VERSION+' · '+(inst?'instalado (APK/app)':'no navegador')+'\nAparelho/navegador: '+navigator.userAgent;
+}
+function reportURL(kind){
+  if(kind==='wa') return 'https://wa.me/?text='+encodeURIComponent('📝 Caderneta de Campo – problema/sugestão:\n\n(descreva aqui o que aconteceu e o que você estava fazendo)\n\n— '+appInfo());
+  const body='**O que aconteceu (ou qual é a sugestão):**\n\n\n**O que eu estava fazendo (passos para repetir):**\n1. \n2. \n\n**Modelo do celular/computador:** \n\n(Se puder, arraste um print da tela para esta caixa.)\n\n---\n'+appInfo().replace('\n','  \n');
+  return 'https://github.com/micaellima-s/micaellima-s.github.io/issues/new?title='+encodeURIComponent('[v'+APP_VERSION+'] ')+'&body='+encodeURIComponent(body);
+}
 function newPoint(){
   const J=DB.proj||{};
   return {id:uid(), info:{formn:J.formAuto===false?'':nextFormn(),proj:J.proj||'',bacia:J.bacia||'',np:'',data:today(),hora:nowHM(),x:'',y:'',zona:J.zona||'23s',datum:J.datum||'wgs84',z1:'',z2:'',
@@ -2234,6 +2264,15 @@ function renderConfig(){
    <p style="margin:0">Caderneta de Campo – Apêndices 3, 7 e 8 · <b>versão ${APP_VERSION}</b> <span class="mut">(${dmyFull(APP_DATA)})</span></p>
    <p class="mut" style="margin:4px 0 0">A versão também vai dentro de cada backup, no LEIAME do pacote SIG e no rodapé do relatório.</p>
    <p class="mut" style="margin:4px 0 0">Leitor de PDF dos mapas: pdf.js (Mozilla, licença Apache 2.0), embutido no app.</p></div>
+  <div class="card" style="margin-top:12px"><h2 style="margin:0 0 6px">💬 Relatar problema ou sugestão</h2>
+   <p class="mut" style="margin-top:0">Algo deu errado ou faltou alguma coisa? Conte o que aconteceu e o que você estava fazendo. A versão do app e o tipo de aparelho já vão preenchidos. Precisa de internet.</p>
+   <div class="row"><a class="btn" style="text-decoration:none" href="${esc(reportURL('gh'))}" target="_blank" rel="noopener">🐞 Abrir no GitHub</a><a class="btn sec" style="text-decoration:none" href="${esc(reportURL('wa'))}" target="_blank" rel="noopener">💬 Mandar pelo WhatsApp</a></div>
+   <p class="mut" style="margin:6px 0 0">GitHub: precisa de uma conta (gratuita) e todos podem ver o relato. WhatsApp: escolha o contato para quem mandar.</p></div>
+  <details class="sec" data-sec="__share" ${openSecs.has('__share')?'open':''}><summary>📲 Compartilhar o app (QR code)</summary><div class="body">
+   <p class="mut" style="margin-top:0">Peça para o colega apontar a câmera do celular. Funciona sem internet aqui; o colega precisa de internet na primeira vez que abrir.</p>
+   <div style="display:inline-block;background:#fff;padding:10px;border-radius:12px">${APP_QR}</div>
+   <p style="margin:8px 0"><b>${APP_URL.replace('https://','')}</b></p>
+   ${navigator.share?`<button class="btn sec" data-act="shareapp">↗ Enviar o link</button>`:''}</div></details>
   <details class="sec" data-sec="__notes" ${openSecs.has('__notes')?'open':''}><summary>📝 Notas de atualização <span class="mut" style="font-weight:400">· ${APP_NOTES.length} versões</span></summary><div class="body">${notesHTML()}</div></details>
   <div class="card" style="margin-top:12px"><h2 style="margin:0 0 6px">🧪 Pontos de teste</h2>
    <p class="mut" style="margin-top:0">12 pontos fictícios do Grupo Bambuí em 2 dias (7 ontem e 5 hoje), com camadas, medidas, 2 trilhas GPS e 3 pontos planejados, para experimentar mapas, perfis, estereogramas, “Ir até” e exportações. Ficam marcados como [SIMULADO] e saem sem mexer nos seus pontos.</p>
@@ -3788,6 +3827,7 @@ document.addEventListener('click', async e=>{
     case 'trashdel': { const T=(DB.trash||[]).find(t=>t.tid===el.dataset.tid); if(T && confirm(`Apagar de vez?\n${trashLabel(T)}\n\nNão dá para desfazer.`)){ purgeTrash(T); DB.trash=DB.trash.filter(t=>t!==T); save.quiet=true; save(); save.quiet=false; render(); } break; }
     case 'trashempty': { const n=(DB.trash||[]).length; if(n && confirm(`Apagar de vez os ${n} item(ns) da lixeira? Não dá para desfazer.`)){ [...DB.trash].forEach(T=>{ purgeTrash(T); DB.trash=DB.trash.filter(t=>t!==T); }); save.quiet=true; save(); save.quiet=false; render(); } break; }
     case 'config': { leavePoint(); homeView='config'; render(); window.scrollTo(0,0); break; }
+    case 'shareapp': navigator.share({title:'Caderneta de Campo',text:'Caderneta de campo digital e offline para geologia sedimentar:',url:APP_URL}).catch(()=>{}); break;
     case 'seenver': DB.seenVersion=APP_VERSION; save.quiet=true; save(); save.quiet=false; render(); break;
     case 'toastx': { const t=$('#toast'); if(t) t.className=''; break; }
     case 'usename': { const P=DB.points.find(p=>p.id===el.dataset.pid); if(P){ setPath(P, el.dataset.p, el.dataset.v); save(); render(); } const t=$('#toast'); if(t) t.className=''; break; }

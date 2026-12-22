@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.3-1f3a2e">
+  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.4-1f3a2e">
   <img alt="offline" src="https://img.shields.io/badge/funciona-100%25_offline-e9c46a">
   <img alt="PWA" src="https://img.shields.io/badge/PWA-instalável-5a0fc8">
   <img alt="plataformas" src="https://img.shields.io/badge/Android_·_iPhone_·_PC-navegador-7fb3d5">
@@ -34,6 +34,14 @@ e no fim do dia tudo vira tabela para o ArcGIS/QGIS, relatório em PDF e pacote 
 
 > [!IMPORTANT]
 > Abra o app **uma vez com internet** antes de ir para o campo. A partir daí ele fica guardado no aparelho e abre **sem sinal**.
+
+<details>
+<summary>📷 <b>QR code do app</b> (para slide, pôster ou para mostrar a um colega)</summary>
+<p align="center"><img src="img/qr-app.png" alt="QR code para micaellima-s.github.io" width="360"></p>
+<p align="center">Baixe a imagem: <a href="img/qr-app.png">img/qr-app.png</a>. O mesmo QR também fica dentro do app, em ⚙ Configurações → Compartilhar o app.</p>
+</details>
+
+> 🐞 Achou um problema ou tem uma sugestão? Use **⚙ Configurações → Relatar problema** no app ou abra uma [issue aqui](https://github.com/micaellima-s/micaellima-s.github.io/issues/new).
 
 ---
 
@@ -120,7 +128,7 @@ A internet só é usada para abrir o app pela primeira vez e para receber atuali
 ## 📋 Notas de versão
 
 As novidades de cada versão aparecem dentro do app, em **⚙ Configurações → Sobre** (e num aviso na tela inicial logo depois de cada atualização).
-Versão atual: **1.8.3**.
+Versão atual: **1.8.4**.
 
 ---
 
