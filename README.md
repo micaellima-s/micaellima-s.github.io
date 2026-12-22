@@ -128,11 +128,10 @@ Versão atual: **1.8.2**.
 
 Desenvolvido por **Micael Lima** como projeto de **Iniciação Científica** em geologia sedimentar.
 
-<!--
-  Complete aqui, se quiser:
-  - Curso / instituição:
-  - Orientador(a):
-  - Agradecimentos / financiamento:
--->
+- 🎓 **Curso:** Geologia
+- 🏛 **Instituição:** Universidade Federal do Oeste da Bahia (**UFOB**)
+- 🧑‍🏫 **Orientação:** Marcelo Lima Pinto
+- 🤝 **Coorientação:** Elainy do Socorro Farias Martins
+- 🔬 **Grupo de pesquisa:** São Francisco
 
 Sugestões e problemas: abra uma [*issue*](https://github.com/limamicael/limamicael.github.io/issues).
