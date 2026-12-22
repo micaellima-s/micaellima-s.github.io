@@ -468,6 +468,14 @@ function parseZona(z){ // "23s" → {zone:23, south:true}. 's' = Sul, 'n' = Nort
    DATA_VERSION muda só se o formato dos dados salvos mudar (para importar backups antigos). */
 // Notas de atualização: a mais nova primeiro. Para lançar uma versão, acrescente um item no topo.
 const APP_NOTES=[
+ {v:'1.8.3', d:'2026-12-22', t:'App instalável, APK Android e uso offline', itens:[
+  '📲 Instale como app: no Android pelo APK ou pelo Chrome (menu ⋮ → Instalar app), no iPhone pelo Safari (Compartilhar → Adicionar à Tela de Início) e no PC pelo Chrome ou Edge.',
+  '🤖 APK Android para baixar no GitHub (Releases): abre em tela cheia, sem a barra de endereço, com permissão de localização para o GPS.',
+  '📴 Abra uma vez com internet e depois o app abre sem sinal no campo, mesmo fechando e abrindo de novo.',
+  '🔄 Atualiza sozinho: ao abrir com internet o app pega a versão nova; sem internet abre a última versão guardada no aparelho. Seus pontos, fotos e mapas não são apagados na atualização.',
+  '🌐 Endereço novo: micaellima-s.github.io. Quem usava o endereço antigo deve fazer Backup lá e Importar backup aqui.',
+  '🎨 Ícone novo do app (caderneta com camadas e marcador de ponto).',
+ ]},
  {v:'1.8.2', d:'2026-12-11', t:'Correção de bugs', itens:[
   'Perfil composto do dia: a legenda agora mostra o nome de cada rocha (folhelho, calcilutito, arenito médio…), e não só o grupo (areia, lama, carbonato).',
   'Pontos de teste não fazem mais aparecer o lembrete “Faça o backup”.',

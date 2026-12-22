@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.2-1f3a2e">
+  <img alt="versão" src="https://img.shields.io/badge/versão-1.8.3-1f3a2e">
   <img alt="offline" src="https://img.shields.io/badge/funciona-100%25_offline-e9c46a">
   <img alt="PWA" src="https://img.shields.io/badge/PWA-instalável-5a0fc8">
   <img alt="plataformas" src="https://img.shields.io/badge/Android_·_iPhone_·_PC-navegador-7fb3d5">
@@ -119,8 +119,8 @@ A internet só é usada para abrir o app pela primeira vez e para receber atuali
 
 ## 📋 Notas de versão
 
-As novidades de cada versão aparecem dentro do app, em **⚙ Configurações → Notas de atualização**.
-Versão atual: **1.8.2**.
+As novidades de cada versão aparecem dentro do app, em **⚙ Configurações → Sobre** (e num aviso na tela inicial logo depois de cada atualização).
+Versão atual: **1.8.3**.
 
 ---
 
