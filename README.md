@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://limamicael.github.io"><img alt="Abrir o app" src="https://img.shields.io/badge/▶_Abrir_o_app-limamicael.github.io-1f6b4a?style=for-the-badge"></a>
-  <a href="https://github.com/limamicael/limamicael.github.io/releases/latest/download/Caderneta-de-Campo.apk"><img alt="Baixar APK" src="https://img.shields.io/badge/Android-Baixar_APK-3ddc84?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://micaellima-s.github.io"><img alt="Abrir o app" src="https://img.shields.io/badge/▶_Abrir_o_app-micaellima--s.github.io-1f6b4a?style=for-the-badge"></a>
+  <a href="https://github.com/micaellima-s/micaellima-s.github.io/releases/latest/download/Caderneta-de-Campo.apk"><img alt="Baixar APK" src="https://img.shields.io/badge/Android-Baixar_APK-3ddc84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -27,10 +27,10 @@ e no fim do dia tudo vira tabela para o ArcGIS/QGIS, relatório em PDF e pacote 
 
 | Aparelho | Como instalar |
 |---|---|
-| **Android (APK)** | Baixe o [**Caderneta-de-Campo.apk**](https://github.com/limamicael/limamicael.github.io/releases/latest/download/Caderneta-de-Campo.apk), toque no arquivo e permita *instalar apps desta fonte*. |
-| **Android (Chrome)** | Abra **[limamicael.github.io](https://limamicael.github.io)** → menu ⋮ → **Instalar app**. |
+| **Android (APK)** | Baixe o [**Caderneta-de-Campo.apk**](https://github.com/micaellima-s/micaellima-s.github.io/releases/latest/download/Caderneta-de-Campo.apk), toque no arquivo e permita *instalar apps desta fonte*. |
+| **Android (Chrome)** | Abra **[micaellima-s.github.io](https://micaellima-s.github.io)** → menu ⋮ → **Instalar app**. |
 | **iPhone / iPad** | Abra no **Safari** → botão **Compartilhar** → **Adicionar à Tela de Início**. |
-| **PC** | Abra **[limamicael.github.io](https://limamicael.github.io)** no Chrome ou Edge (dá para instalar pelo ícone na barra de endereço). |
+| **PC** | Abra **[micaellima-s.github.io](https://micaellima-s.github.io)** no Chrome ou Edge (dá para instalar pelo ícone na barra de endereço). |
 
 > [!IMPORTANT]
 > Abra o app **uma vez com internet** antes de ir para o campo. A partir daí ele fica guardado no aparelho e abre **sem sinal**.
@@ -95,7 +95,7 @@ e no fim do dia tudo vira tabela para o ArcGIS/QGIS, relatório em PDF e pacote 
 
 1. No celular: **⚙ Configurações → Backup completo** — gera um arquivo `.json` com os pontos, camadas, medidas e trilhas (e as fotos, se você quiser).
 2. Envie o arquivo para o PC (WhatsApp, Drive, e-mail ou cabo).
-3. No PC, abra **[limamicael.github.io](https://limamicael.github.io)** → **⚙ Configurações → Importar backup**.
+3. No PC, abra **[micaellima-s.github.io](https://micaellima-s.github.io)** → **⚙ Configurações → Importar backup**.
 4. Pronto: veja os pontos na tela grande e exporte tabelas, perfis, relatório e o pacote SIG.
 
 > [!NOTE]
@@ -134,4 +134,4 @@ Desenvolvido por **Micael Lima** como projeto de **Iniciação Científica** em 
 - 🤝 **Coorientação:** Elainy do Socorro Farias Martins
 - 🔬 **Grupo de pesquisa:** São Francisco
 
-Sugestões e problemas: abra uma [*issue*](https://github.com/limamicael/limamicael.github.io/issues).
+Sugestões e problemas: abra uma [*issue*](https://github.com/micaellima-s/micaellima-s.github.io/issues).
