@@ -2,7 +2,7 @@
    Estratégia: tenta a rede (para pegar atualizações) com limite de tempo;
    sem sinal ou sinal fraco, abre a cópia guardada no aparelho.
    Os dados dos pontos NÃO ficam aqui: ficam no localStorage/IndexedDB do app. */
-const CACHE = 'caderneta-v1';
+const CACHE = 'caderneta-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const TIMEOUT = 4000;
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;          // mapas/serviços externos: deixa passar
-  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  const isPage = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');   // só o app; outras páginas (pwa.html…) seguem normais
   const key = isPage ? './index.html' : req;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
