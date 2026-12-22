@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.limamicael.caderneta",
-        "sha256_cert_fingerprints": ["A6:A3:EE:B2:41:CF:88:18:22:88:65:51:BB:56:67:E4:7C:BB:3B:F2:07:68:89:CC:BE:64:A0:9D:62:DF:3D:8F"]
+        "package_name": "io.github.micaellimas.caderneta",
+        "sha256_cert_fingerprints": ["A7:71:EF:AD:39:3F:37:DD:F1:B3:FE:CA:F8:87:01:CC:73:45:FF:C3:F8:77:81:D7:BA:9F:2C:52:39:F5:B7:48"]
       }
     }]
