@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a2e">
+<title>Caderneta de Campo</title>
+<meta name="description" content="Caderneta de campo offline para geologia sedimentar.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- Página leve só para ferramentas como o PWABuilder (o index.html passa de 2 MB).
+     Quem abrir este endereço é levado direto para o app. -->
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+setTimeout(function(){ location.replace('./'); }, 1500);
+</script>
+</head>
+<body style="margin:0;background:#1f3a2e;color:#f4f1ea;font:18px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">
+<a href="./" style="color:#f4f1ea">Abrir a Caderneta de Campo</a>
+</body>
+</html>
